@@ -1,65 +1,157 @@
-import Image from "next/image";
+// app/page.tsx
 
-export default function Home() {
+import React from 'react';
+import Link, { } from 
+  'next/link';
+
+// --- Data ---
+const userData = {
+  name: "HAFIZ SAJID SYED",
+  title: "Frontend Developer & UI/UX Enthusiast",
+  bio: "Building stunning, high-performance web experiences with Next.js and Tailwind CSS. Specializing in modern, responsive design and robust code architecture.",
+  socials: {
+    github: "https://github.com", 
+    twitter: "https://twitter.com",
+    linkedin: "https://linkedin.com",
+  },
+};
+
+const projects = [
+  {
+    id: 1,
+    title: "Modern UI/UX Website",
+    description: "A fully responsive, sleek website built with Next.js 13, React.js, and Tailwind CSS, focusing on optimal performance.",
+    tech: ["Next.js", "Tailwind CSS", "TypeScript"],
+    link: "#",
+  },
+  {
+    id: 2,
+    title: "Headless CMS Portfolio",
+    description: "A customizable, markdown-based portfolio and blog with Tina CMS integration for easy content management.",
+    tech: ["React", "shadcn/ui", "Tina CMS"],
+    link: "#",
+  },
+  {
+    id: 3,
+    title: "3D Portfolio Website",
+    description: "An immersive portfolio using Next.js, Three.js, and Tailwind CSS, incorporating 3D models and smooth animations.",
+    tech: ["Next.js", "Three.js", "Framer Motion"],
+    link: "#",
+  },
+];
+
+// --- Components ---
+
+// Project Card Component
+const ProjectCard: React.FC<{ project: typeof projects[0] }> = ({ project }) => (
+  <div className="bg-gray-800 p-6 rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-1 border border-gray-700">
+    <h3 className="text-xl font-semibold text-white mb-2">{project.title}</h3>
+    <p className="text-gray-400 mb-4">{project.description}</p>
+    <div className="flex flex-wrap gap-2 mb-4">
+      {project.tech.map((tech) => (
+        <span key={tech} className="px-3 py-1 text-sm font-medium bg-gray-700 text-teal-400 rounded-full">
+          {tech}
+        </span>
+      ))}
+    </div>
+    <Link href={project.link} className="text-teal-400 hover:text-teal-300 flex items-center group">
+      View Project  className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /
+    </Link>
+  </div>
+);
+
+// Hero Section Component
+const HeroSection: React.FC = () => (
+  <section className="text-center py-20 md:py-32 bg-gray-900">
+    <div className="container mx-auto px-4">
+      <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-4 animate-fadeIn">
+        Hi, I'm <span className="text-teal-400">{userData.name}</span>
+      </h1>
+      <p className="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">{userData.bio}</p>
+      <div className="flex justify-center space-x-6">
+        <Link href={userData.socials.github} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition duration-300">
+           className="h-8 w-8" /
+        </Link>
+        <Link href={userData.socials.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition duration-300">
+           className="h-8 w-8" /
+        </Link>
+        <Link href={userData.socials.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition duration-300">
+           className="h-8 w-8" /
+        </Link>
+      </div>
+      <Link href="#contact" className="mt-10 inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-gray-900 bg-teal-400 hover:bg-teal-300 transition duration-300">
+        Get In Touch
+      </Link>
+    </div>
+  </section>
+);
+
+// Projects Section Component
+const ProjectsSection: React.FC = () => (
+  <section id="projects" className="py-20 md:py-32 bg-gray-800">
+    <div className="container mx-auto px-4">
+      <h2 className="text-4xl font-bold text-white text-center mb-16">Featured Projects</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+// About Section Component
+const AboutSection: React.FC = () => (
+  <section id="about" className="py-20 md:py-32 bg-gray-900">
+    <div className="container mx-auto px-4">
+      <h2 className="text-4xl font-bold text-white text-center mb-16">About Me</h2>
+      <div className="max-w-4xl mx-auto text-gray-400 text-lg space-y-6">
+        <p>
+          I have extensive experience in building and deploying fully responsive, modern UI/UX websites. My approach focuses on clean code, reusable components, and a mobile-first philosophy.
+        </p>
+        <p>
+          I am passionate about implementing advanced features like smooth animations using libraries such as Framer Motion and integrating robust backends with technologies like Tina CMS.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+          <div className="flex items-start space-x-4">
+             className="h-8 w-8 text-teal-400 shrink-0 mt-1" /
+            <div>
+              <h3 className="text-xl font-semibold text-white">Clean Code</h3>
+              <p className="text-gray-400">Adhering to best practices for maintainable and scalable code.</p>
+            </div>
+          </div>
+          <div className="flex items-start space-x-4">
+             className="h-8 w-8 text-teal-400 shrink-0 mt-1" /
+            <div>
+              <h3 className="text-xl font-semibold text-white">Performance</h3>
+              <p className="text-gray-400">Optimizing applications for speed and efficiency using Next.js features.</p>
+            </div>
+          </div>
+          <div className="flex items-start space-x-4">
+             className="h-8 w-8 text-teal-400 shrink-0 mt-1" /
+            <div>
+              <h3 className="text-xl font-semibold text-white">Modern UI</h3>
+              <p className="text-gray-400">Creating visually appealing interfaces with Tailwind CSS and modern design.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// Main Page Component
+const Home: React.FC = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="min-h-screen bg-gray-900 font-sans">
+      <main>
+        <HeroSection />
+        <ProjectsSection />
+        <AboutSection />
       </main>
+      {/* You can add a Footer component here as well */}
     </div>
   );
-}
+};
+
+export default Home;
